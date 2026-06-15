@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomWise — Books that grow with kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --org:#F97316; --org-d:#EA580C; --org-l:#FED7AA; --org-m:#FFF7ED;
+      --grn:#22C55E; --grn-d:#16A34A; --grn-l:#DCFCE7;
+      --blu:#3B82F6; --blu-d:#2563EB; --blu-l:#DBEAFE;
+      --pnk:#EC4899; --pnk-l:#FCE7F3;
+      --prp:#8B5CF6; --prp-l:#EDE9FE;
+      --tel:#14B8A6; --tel-l:#CCFBF1;
+      --red:#EF4444; --ylw:#EAB308; --ylw-l:#FEF9C3;
+      --txt:#1C1917; --mut:#78716C; --bdr:#E7E5E4;
+      --bg:#FFFDF7; --card:#FFFFFF;
+      --r:16px; --rl:24px; --rs:8px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;}
+    a{text-decoration:none;}
+    button{cursor:pointer;}
+
+    /* ── NAV ── */
+    .nav{position:sticky;top:0;z-index:200;background:rgba(255,253,247,.96);backdrop-filter:blur(14px);
+      border-bottom:2px solid var(--bdr);padding:0 6%;height:68px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;}
+    .nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+    .logo-text{background:linear-gradient(135deg,#E05C2A,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Fredoka One',cursive;font-size:26px;line-height:1;}
+    .cL{color:#EF4444}.ci{color:#3B82F6}.cf{color:#22C55E}.ce{color:#F97316}
+    .cC{color:#F97316}.cr{color:#8B5CF6}.ca{color:#EC4899}.cf2{color:#EAB308}.ct{color:#14B8A6}
+    .logo-tag{font-size:11px;color:#92400E;font-weight:700;background:var(--ylw-l);
+      padding:2px 9px;border-radius:20px;border:1.5px solid #FDE68A;}
+    .nav-links{display:flex;align-items:center;gap:22px;}
+    .nav-link{color:var(--mut);font-size:14px;font-weight:700;cursor:pointer;transition:color .2s;}
+    .nav-link:hover{color:var(--org);}
+    .nav-actions{display:flex;align-items:center;gap:10px;}
+    .cart-btn{position:relative;background:var(--org-l);border:none;border-radius:50%;
+      width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+      font-size:18px;transition:transform .2s;}
+    .cart-btn:hover{transform:scale(1.1);}
+    .cart-count{position:absolute;top:-3px;right:-3px;background:var(--org);color:#fff;
+      font-size:10px;font-weight:800;width:18px;height:18px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;}
+    .nav-cta{background:var(--org);color:#fff;border:none;border-radius:20px;
+      padding:8px 20px;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;
+      transition:background .2s,transform .2s;box-shadow:0 3px 0 var(--org-d);}
+    .nav-cta:hover{background:var(--org-d);transform:translateY(-1px);}
+
+    /* ── HERO ── */
+    .hero-wrap{background:linear-gradient(135deg,#FFFDF7 0%,#FFF7ED 55%,#FFEDD5 100%);
+      border-bottom:2px solid var(--org-l);}
+    .hero{max-width:1200px;margin:0 auto;padding:72px 6% 64px;
+      display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+    .hero-tag{display:inline-block;background:var(--ylw-l);color:#92400E;
+      font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px;
+      margin-bottom:20px;border:1.5px solid #FDE68A;}
+    .hero-h1{font-family:'Fredoka One',cursive;font-size:52px;line-height:1.08;
+      color:var(--txt);margin-bottom:18px;}
+    .hero-h1 em{color:var(--org);font-style:normal;}
+    .hero-sub{font-size:17px;color:var(--mut);line-height:1.65;margin-bottom:28px;max-width:490px;}
+    .hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+    .hero-pill{display:flex;align-items:center;gap:6px;background:#fff;
+      border:1.5px solid var(--bdr);border-radius:20px;padding:6px 14px;
+      font-size:13px;font-weight:700;}
+    .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+    .hero-btn{background:var(--org);color:#fff;border:none;border-radius:var(--r);
+      padding:15px 30px;font-size:16px;font-weight:800;font-family:'Nunito',sans-serif;
+      transition:all .2s;box-shadow:0 4px 0 var(--org-d);}
+    .hero-btn:hover{background:var(--org-d);transform:translateY(-2px);box-shadow:0 6px 0 var(--org-d);}
+    .hero-btn:active{transform:translateY(0);box-shadow:0 2px 0 var(--org-d);}
+    .hero-btn-ghost{color:var(--mut);font-size:14px;font-weight:700;cursor:pointer;
+      text-decoration:underline;text-underline-offset:3px;background:none;border:none;
+      font-family:'Nunito',sans-serif;}
+    .hero-visual{display:flex;justify-content:center;align-items:center;
+      position:relative;height:400px;}
+    .hero-book-stack{position:relative;width:320px;height:380px;}
+    .hbook{position:absolute;border-radius:4px 14px 14px 4px;
+      box-shadow:-6px 6px 0 rgba(0,0,0,.18),-12px 10px 0 rgba(0,0,0,.08);
+      transition:transform .3s;overflow:hidden;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;}
+    .hbook::before{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;
+      border-radius:4px 0 0 4px;filter:brightness(.8);}
+    .hbook:hover{transform:translateY(-10px) !important;}
+    .hbook-emoji{font-size:28px;margin-bottom:6px;position:relative;z-index:1;}
+    .hbook-title{font-family:'Fredoka One',cursive;font-size:11px;color:#fff;
+      text-align:center;padding:0 10px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.3);
+      position:relative;z-index:1;}
+
+    /* ── TICKER ── */
+    .ticker-wrap{background:var(--txt);padding:11px 0;overflow:hidden;}
+    .ticker-track{display:flex;animation:ticker 30s linear infinite;white-space:nowrap;}
+    .ticker-item{color:#fff;font-size:13px;font-weight:700;padding:0 28px;
+      display:flex;align-items:center;gap:8px;}
+    .ticker-dot{width:5px;height:5px;border-radius:50%;background:var(--org);display:inline-block;flex-shrink:0;}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ── WHY SECTION ── */
+    .why-wrap{background:#fff;padding:84px 6%;}
+    .why-inner{max-width:1100px;margin:0 auto;}
+    .sec-eyebrow{font-size:12px;font-weight:700;color:var(--org);
+      text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px;}
+    .sec-title{font-family:'Fredoka One',cursive;font-size:38px;
+      color:var(--txt);margin-bottom:14px;line-height:1.2;}
+    .sec-sub{font-size:17px;color:var(--mut);line-height:1.6;
+      margin-bottom:48px;max-width:580px;}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+    .why-col{padding:30px;border-radius:var(--rl);}
+    .why-col-old{background:#F9F8F7;border:1.5px solid var(--bdr);}
+    .why-col-new{background:linear-gradient(135deg,#FFF7ED,#FFF0DB);
+      border:2px solid var(--org-l);}
+    .why-col-head{font-size:16px;font-weight:800;margin-bottom:22px;
+      display:flex;align-items:center;gap:10px;}
+    .why-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;}
+    .why-ico{width:30px;height:30px;border-radius:50%;display:flex;
+      align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+    .why-ico-old{background:#EDEBE9;}
+    .why-ico-new{background:var(--org-l);}
+    .why-item-body strong{font-weight:800;font-size:14px;display:block;margin-bottom:2px;}
+    .why-item-body span{font-size:13px;color:var(--mut);}
+
+    /* ── HOW IT WORKS ── */
+    .how-wrap{background:linear-gradient(135deg,#EFF6FF 0%,#F0FDF4 100%);padding:84px 6%;}
+    .how-inner{max-width:1100px;margin:0 auto;}
+    .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;}
+    .how-step{background:#fff;border-radius:var(--rl);padding:34px 26px;
+      text-align:center;border:1.5px solid rgba(59,130,246,.12);position:relative;}
+    .how-num{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;
+      justify-content:center;font-family:'Fredoka One',cursive;font-size:22px;
+      color:#fff;margin:0 auto 18px;}
+    .how-icon{font-size:36px;margin-bottom:16px;}
+    .how-step h3{font-family:'Fredoka One',cursive;font-size:21px;margin-bottom:10px;}
+    .how-step p{font-size:14px;color:var(--mut);line-height:1.6;}
+    .how-connector{position:absolute;right:-18px;top:50%;transform:translateY(-50%);
+      font-size:22px;color:#CBD5E1;z-index:1;}
+
+    /* ── BOOKS SECTION ── */
+    .books-wrap{padding:84px 6%;}
+    .books-inner{max-width:1200px;margin:0 auto;}
+    .books-top{display:flex;align-items:flex-end;justify-content:space-between;
+      margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+    .filter-row{display:flex;gap:8px;flex-wrap:wrap;}
+    .age-chip{background:#fff;border:2px solid var(--bdr);border-radius:20px;
+      padding:7px 16px;font-size:13px;font-weight:700;transition:all .2s;
+      font-family:'Nunito',sans-serif;color:var(--txt);}
+    .age-chip:hover,.age-chip.sel{background:var(--org);color:#fff;
+      border-color:var(--org);box-shadow:0 3px 0 var(--org-d);}
+    .books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+
+    /* Book card */
+    .bcard{background:#fff;border-radius:var(--rl);overflow:hidden;
+      border:1.5px solid var(--bdr);transition:transform .25s,box-shadow .25s;cursor:pointer;}
+    .bcard:hover{transform:translateY(-7px);box-shadow:0 14px 36px rgba(0,0,0,.1);}
+    .bcard-cover{height:196px;display:flex;align-items:center;justify-content:center;
+      position:relative;}
+    .bcard-book3d{width:100px;height:140px;border-radius:4px 12px 12px 4px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      box-shadow:-5px 5px 0 rgba(0,0,0,.2),-10px 8px 0 rgba(0,0,0,.08);position:relative;}
+    .bcard-book3d::before{content:'';position:absolute;left:0;top:0;bottom:0;
+      width:14px;border-radius:4px 0 0 4px;filter:brightness(.8);}
+    .bcard-book-emoji{font-size:36px;margin-bottom:6px;position:relative;z-index:1;}
+    .bcard-book-name{font-family:'Fredoka One',cursive;font-size:11px;color:#fff;
+      text-align:center;padding:0 8px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.3);
+      position:relative;z-index:1;}
+    .skill-badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.9);
+      border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;}
+    .bcard-body{padding:18px 20px;}
+    .age-tag{display:inline-block;font-size:11px;font-weight:700;
+      padding:2px 10px;border-radius:20px;margin-bottom:8px;}
+    .bcard-title{font-family:'Fredoka One',cursive;font-size:19px;margin-bottom:3px;}
+    .bcard-sub{font-size:12px;color:var(--mut);margin-bottom:10px;}
+    .bcard-rating{display:flex;align-items:center;gap:4px;font-size:12px;
+      color:var(--mut);margin-bottom:14px;}
+    .stars{color:#FBBF24;font-size:13px;letter-spacing:1px;}
+    .bcard-foot{display:flex;align-items:center;justify-content:space-between;}
+    .bcard-price{font-family:'Fredoka One',cursive;font-size:22px;color:var(--org);}
+    .bcard-add{background:var(--org);color:#fff;border:none;border-radius:var(--rs);
+      padding:9px 18px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;
+      transition:all .2s;}
+    .bcard-add:hover{background:var(--org-d);transform:scale(1.05);}
+
+    /* ── BUNDLE SECTION ── */
+    .bundle-wrap{background:#1C1917;padding:84px 6%;}
+    .bundle-inner{max-width:1100px;margin:0 auto;display:grid;
+      grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+    .bundle-visual{position:relative;height:420px;}
+    .bundle-right .sec-eyebrow{color:#FBBF24;}
+    .bundle-right .sec-title{color:#fff;}
+    .bundle-right .sec-sub{color:#A8A29E;margin-bottom:28px;}
+    .bundle-cards{display:flex;flex-direction:column;gap:16px;}
+    .bundle-card{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);
+      border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;
+      gap:6px;transition:all .2s;}
+    .bundle-card:hover{background:rgba(255,255,255,.09);transform:translateX(5px);}
+    .bundle-card.featured{border-color:var(--grn);background:rgba(34,197,94,.07);}
+    .b-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;
+      border-radius:20px;margin-bottom:4px;width:fit-content;}
+    .bundle-card-title{font-family:'Fredoka One',cursive;font-size:22px;color:#fff;}
+    .bundle-card-desc{font-size:13px;color:#A8A29E;}
+    .bundle-price-row{display:flex;align-items:baseline;gap:10px;margin-top:6px;}
+    .bundle-price{font-family:'Fredoka One',cursive;font-size:30px;color:#fff;}
+    .bundle-was{font-size:13px;color:#78716C;text-decoration:line-through;}
+    .bundle-save{font-size:12px;font-weight:700;background:var(--grn);
+      color:#fff;padding:2px 10px;border-radius:20px;}
+    .bundle-add{background:var(--org);color:#fff;border:none;border-radius:var(--rs);
+      padding:10px 20px;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;
+      margin-top:12px;width:fit-content;transition:background .2s;}
+    .bundle-add:hover{background:var(--org-d);}
+
+    /* Floating books */
+    .fb{position:absolute;border-radius:4px 14px 14px 4px;overflow:hidden;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      box-shadow:-6px 6px 0 rgba(0,0,0,.4),-12px 10px 0 rgba(0,0,0,.2);}
+    .fb::before{content:'';position:absolute;left:0;top:0;bottom:0;width:16px;
+      border-radius:4px 0 0 4px;filter:brightness(.75);}
+    .fb-emoji{font-size:26px;position:relative;z-index:1;margin-bottom:5px;}
+    .fb-title{font-family:'Fredoka One',cursive;font-size:10px;color:#fff;
+      text-align:center;padding:0 8px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.4);
+      position:relative;z-index:1;}
+    @keyframes fl1{0%,100%{margin-top:0}50%{margin-top:18px}}
+    @keyframes fl2{0%,100%{margin-top:8px}50%{margin-top:-10px}}
+    @keyframes fl3{0%,100%{margin-top:4px}50%{margin-top:-14px}}
+
+    /* ── TESTIMONIALS ── */
+    .testi-wrap{background:#fff;padding:84px 6%;}
+    .testi-inner{max-width:1100px;margin:0 auto;}
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+    .tcard{background:var(--bg);border-radius:var(--rl);padding:28px;
+      border:1.5px solid var(--bdr);}
+    .tcard-stars{color:#FBBF24;font-size:20px;margin-bottom:14px;letter-spacing:2px;}
+    .tcard-quote{font-size:15px;color:var(--txt);line-height:1.65;
+      margin-bottom:20px;position:relative;padding-left:20px;}
+    .tcard-quote::before{content:'"';position:absolute;left:-4px;top:-8px;
+      font-family:'Fredoka One',cursive;font-size:44px;color:var(--org-l);line-height:1;}
+    .tcard-author{display:flex;align-items:center;gap:12px;}
+    .tcard-avatar{width:44px;height:44px;border-radius:50%;display:flex;
+      align-items:center;justify-content:center;font-family:'Fredoka One',cursive;
+      font-size:16px;color:#fff;flex-shrink:0;}
+    .tcard-name{font-weight:800;font-size:14px;}
+    .tcard-meta{font-size:12px;color:var(--mut);}
+    .tcard-book{display:inline-block;font-size:11px;font-weight:700;
+      padding:2px 9px;border-radius:20px;margin-top:4px;}
+
+    /* ── ABOUT ── */
+    .about-wrap{background:linear-gradient(135deg,#F0FDF4 0%,#EFF6FF 100%);padding:84px 6%;}
+    .about-inner{max-width:1100px;margin:0 auto;display:grid;
+      grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+    .about-left{}
+    .about-values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;}
+    .about-val{background:#fff;border-radius:var(--r);padding:20px;
+      border:1.5px solid var(--bdr);}
+    .about-val-icon{font-size:28px;margin-bottom:10px;}
+    .about-val h4{font-weight:800;font-size:14px;margin-bottom:4px;}
+    .about-val p{font-size:13px;color:var(--mut);}
+    .about-right{}
+    .about-big{font-family:'Fredoka One',cursive;font-size:28px;color:var(--txt);
+      line-height:1.3;margin-bottom:18px;}
+    .about-big em{color:var(--grn);font-style:normal;}
+    .about-txt{font-size:15px;color:var(--mut);line-height:1.7;margin-bottom:24px;}
+    .about-founder{display:flex;align-items:flex-start;gap:14px;padding:18px;
+      background:#fff;border-radius:var(--r);border:1.5px solid var(--bdr);}
+    .founder-avatar{width:52px;height:52px;border-radius:50%;
+      background:linear-gradient(135deg,var(--grn),var(--blu));display:flex;
+      align-items:center;justify-content:center;font-family:'Fredoka One',cursive;
+      font-size:20px;color:#fff;flex-shrink:0;}
+    .founder-name{font-weight:800;font-size:14px;}
+    .founder-role{font-size:12px;color:var(--mut);}
+    .founder-note{font-size:13px;color:var(--mut);margin-top:6px;font-style:italic;line-height:1.55;}
+
+    /* ── NEWSLETTER ── */
+    .news-wrap{background:var(--org);padding:84px 6%;}
+    .news-inner{max-width:680px;margin:0 auto;text-align:center;}
+    .news-wrap .sec-eyebrow{color:rgba(255,255,255,.75);}
+    .news-wrap .sec-title{color:#fff;}
+    .news-wrap .sec-sub{color:rgba(255,255,255,.85);margin-bottom:32px;max-width:none;}
+    .news-form{display:flex;gap:12px;max-width:480px;margin:0 auto 20px;}
+    .news-input{flex:1;padding:14px 18px;border-radius:var(--r);border:none;
+      font-family:'Nunito',sans-serif;font-size:15px;outline:none;}
+    .news-input:focus{box-shadow:0 0 0 3px rgba(255,255,255,.35);}
+    .news-btn{background:var(--txt);color:#fff;border:none;border-radius:var(--r);
+      padding:14px 24px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
+      white-space:nowrap;transition:background .2s;}
+    .news-btn:hover{background:#292524;}
+    .news-skip{color:rgba(255,255,255,.8);font-size:14px;cursor:pointer;
+      text-decoration:underline;text-underline-offset:3px;background:none;border:none;
+      font-family:'Nunito',sans-serif;transition:color .2s;}
+    .news-skip:hover{color:#fff;}
+
+    /* ── FOOTER ── */
+    .footer{background:var(--txt);padding:36px 6%;}
+    .footer-inner{max-width:1100px;margin:0 auto;display:flex;
+      align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+    .footer-logo-text{font-family:'Fredoka One',cursive;font-size:22px;}
+    .footer-note{font-size:13px;color:#A8A29E;}
+    .footer-links{display:flex;gap:20px;}
+    .footer-link{color:#A8A29E;font-size:13px;cursor:pointer;transition:color .2s;}
+    .footer-link:hover{color:#fff;}
+
+    /* ── CART OVERLAY + SIDEBAR ── */
+    .cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;}
+    .cart-overlay.open{display:block;}
+    .cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:380px;background:#fff;
+      z-index:400;display:flex;flex-direction:column;
+      transform:translateX(100%);transition:transform .3s ease;}
+    .cart-sidebar.open{transform:translateX(0);}
+    .cart-head{padding:20px;border-bottom:2px solid var(--bdr);
+      display:flex;align-items:center;justify-content:space-between;}
+    .cart-head-title{font-family:'Fredoka One',cursive;font-size:22px;}
+    .cart-close{background:var(--bdr);border:none;border-radius:50%;
+      width:32px;height:32px;font-size:18px;display:flex;align-items:center;justify-content:center;}
+    .cart-close:hover{background:#D6D3D1;}
+    .cart-items{flex:1;padding:16px;overflow-y:auto;}
+    .cart-empty{text-align:center;padding:48px 16px;color:var(--mut);}
+    .cart-empty-icon{font-size:52px;margin-bottom:14px;}
+    .cart-empty p{font-size:15px;font-weight:700;}
+    .cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--bdr);}
+    .cart-item-cover{width:50px;height:70px;border-radius:3px 8px 8px 3px;
+      display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+    .cart-item-info{flex:1;}
+    .cart-item-title{font-weight:800;font-size:14px;margin-bottom:2px;}
+    .cart-item-age{font-size:11px;color:var(--mut);margin-bottom:8px;}
+    .cart-item-row{display:flex;align-items:center;justify-content:space-between;}
+    .qty-row{display:flex;align-items:center;gap:8px;}
+    .qty-btn{width:26px;height:26px;border-radius:50%;border:2px solid var(--bdr);
+      background:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+    .qty-btn:hover{border-color:var(--org);color:var(--org);}
+    .qty-num{font-weight:800;font-size:14px;min-width:22px;text-align:center;}
+    .cart-item-price{font-weight:800;font-size:15px;color:var(--org);}
+    .cart-remove{color:#D6D3D1;background:none;border:none;font-size:20px;margin-left:auto;}
+    .cart-remove:hover{color:var(--red);}
+    .cart-foot{padding:20px;border-top:2px solid var(--bdr);}
+    .cart-subtotal{display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px;color:var(--mut);}
+    .cart-total{display:flex;justify-content:space-between;margin-bottom:18px;align-items:baseline;}
+    .cart-total span:first-child{font-size:15px;font-weight:800;}
+    .cart-total-val{font-family:'Fredoka One',cursive;font-size:28px;color:var(--org);}
+    .cart-go-btn{width:100%;background:var(--org);color:#fff;border:none;border-radius:var(--r);
+      padding:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;
+      transition:background .2s;box-shadow:0 4px 0 var(--org-d);}
+    .cart-go-btn:hover{background:var(--org-d);}
+
+    /* ── BOOK DETAIL ── */
+    .detail-wrap{padding:40px 6%;max-width:1100px;margin:0 auto;}
+    .back-btn{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;
+      font-weight:700;background:none;border:none;font-family:'Nunito',sans-serif;
+      margin-bottom:36px;transition:color .2s;}
+    .back-btn:hover{color:var(--org);}
+    .detail-grid{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start;}
+    .detail-book-wrap{position:sticky;top:90px;}
+    .detail-book{width:230px;height:320px;border-radius:4px 18px 18px 4px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      box-shadow:-10px 10px 0 rgba(0,0,0,.2),-20px 18px 0 rgba(0,0,0,.08);
+      margin:0 auto 24px;position:relative;overflow:hidden;}
+    .detail-book::before{content:'';position:absolute;left:0;top:0;bottom:0;
+      width:22px;border-radius:4px 0 0 4px;filter:brightness(.8);}
+    .detail-book-emoji{font-size:68px;margin-bottom:12px;position:relative;z-index:1;}
+    .detail-book-title{font-family:'Fredoka One',cursive;font-size:18px;color:#fff;
+      text-align:center;padding:0 16px;text-shadow:0 2px 4px rgba(0,0,0,.3);
+      position:relative;z-index:1;}
+    .detail-meta-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+    .detail-meta-pill{background:#fff;border:1.5px solid var(--bdr);border-radius:20px;
+      padding:5px 12px;font-size:12px;font-weight:700;text-align:center;}
+    .detail-meta-pill small{display:block;font-size:10px;color:var(--mut);font-weight:600;}
+    .detail-info{}
+    .detail-skill{display:inline-block;font-size:12px;font-weight:700;
+      padding:4px 14px;border-radius:20px;margin-bottom:14px;}
+    .detail-title{font-family:'Fredoka One',cursive;font-size:42px;
+      color:var(--txt);margin-bottom:6px;line-height:1.1;}
+    .detail-subtitle{font-size:18px;color:var(--mut);margin-bottom:20px;}
+    .detail-rating{display:flex;align-items:center;gap:8px;margin-bottom:24px;}
+    .detail-rating-num{font-size:15px;font-weight:800;}
+    .detail-desc{font-size:16px;color:var(--mut);line-height:1.7;margin-bottom:28px;}
+    .detail-divider{border:none;border-top:2px solid var(--bdr);margin:24px 0;}
+    .detail-price{font-family:'Fredoka One',cursive;font-size:46px;color:var(--org);margin-bottom:4px;}
+    .detail-price-note{font-size:13px;color:var(--mut);margin-bottom:20px;}
+    .detail-qty-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+    .detail-qty-label{font-size:14px;font-weight:700;}
+    .detail-qty-btn{width:38px;height:38px;border-radius:50%;border:2px solid var(--bdr);
+      background:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;
+      transition:all .2s;}
+    .detail-qty-btn:hover{border-color:var(--org);color:var(--org);}
+    .detail-qty-num{font-family:'Fredoka One',cursive;font-size:26px;min-width:36px;text-align:center;}
+    .detail-add-btn{background:var(--org);color:#fff;border:none;border-radius:var(--r);
+      padding:16px 36px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;
+      transition:all .2s;box-shadow:0 4px 0 var(--org-d);}
+    .detail-add-btn:hover{background:var(--org-d);transform:translateY(-2px);box-shadow:0 6px 0 var(--org-d);}
+    .detail-action-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+    .detail-wishlist{background:none;border:2px solid var(--bdr);border-radius:var(--r);
+      padding:16px 20px;font-size:20px;transition:all .2s;}
+    .detail-wishlist:hover{border-color:var(--pnk);background:var(--pnk-l);}
+    .detail-guarantee{display:flex;align-items:center;gap:8px;margin-top:16px;
+      padding:12px 16px;background:var(--grn-l);border-radius:var(--rs);
+      font-size:13px;font-weight:700;color:#166534;}
+
+    /* ── SHOP PAGE ── */
+    .shop-wrap{padding:40px 6%;max-width:1200px;margin:0 auto;}
+    .shop-hero{background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border-radius:var(--rl);
+      padding:40px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+    .shop-hero h1{font-family:'Fredoka One',cursive;font-size:36px;}
+    .shop-hero p{font-size:16px;color:var(--mut);margin-top:6px;}
+
+    /* ── CHECKOUT ── */
+    .checkout-wrap{padding:40px 6%;max-width:960px;margin:0 auto;}
+    .checkout-title{font-family:'Fredoka One',cursive;font-size:34px;margin-bottom:36px;}
+    .checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:40px;}
+    .checkout-section{background:#fff;border-radius:var(--rl);
+      padding:28px;border:1.5px solid var(--bdr);margin-bottom:20px;}
+    .checkout-section-title{font-family:'Fredoka One',cursive;font-size:20px;margin-bottom:20px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-field{margin-bottom:14px;}
+    .form-field label{display:block;font-size:13px;font-weight:700;
+      margin-bottom:6px;color:var(--txt);}
+    .form-field input,.form-field select{width:100%;padding:12px 14px;
+      border:2px solid var(--bdr);border-radius:var(--rs);
+      font-family:'Nunito',sans-serif;font-size:14px;outline:none;
+      background:#fff;transition:border-color .2s;}
+    .form-field input:focus,.form-field select:focus{border-color:var(--org);}
+    .pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .pay-opt{padding:14px 10px;border:2px solid var(--bdr);border-radius:var(--rs);
+      text-align:center;transition:all .2s;}
+    .pay-opt:hover{border-color:var(--org);}
+    .pay-opt.sel{border-color:var(--org);background:var(--org-m);}
+    .pay-opt-icon{font-size:26px;margin-bottom:4px;}
+    .pay-opt-label{font-size:12px;font-weight:700;}
+    .order-sum{background:var(--bg);border:2px solid var(--bdr);
+      border-radius:var(--rl);padding:24px;position:sticky;top:90px;}
+    .order-sum-title{font-family:'Fredoka One',cursive;font-size:20px;margin-bottom:20px;}
+    .order-item{display:flex;gap:12px;margin-bottom:14px;align-items:center;}
+    .order-item-cover{width:42px;height:58px;border-radius:3px 8px 8px 3px;
+      display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+    .order-item-name{flex:1;font-size:13px;font-weight:700;line-height:1.3;}
+    .order-item-qty{font-size:11px;color:var(--mut);}
+    .order-item-price{font-weight:800;font-size:14px;color:var(--org);flex-shrink:0;}
+    .sum-divider{border:none;border-top:1px solid var(--bdr);margin:14px 0;}
+    .sum-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;}
+    .sum-row.total{font-size:15px;font-weight:800;margin-top:4px;}
+    .sum-total-val{font-family:'Fredoka One',cursive;font-size:26px;color:var(--org);}
+    .place-btn{width:100%;background:var(--grn);color:#fff;border:none;border-radius:var(--r);
+      padding:16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;
+      margin-top:20px;transition:background .2s;box-shadow:0 4px 0 var(--grn-d);}
+    .place-btn:hover{background:var(--grn-d);}
+    .safe-note{display:flex;align-items:center;gap:6px;justify-content:center;
+      font-size:12px;color:var(--mut);margin-top:12px;}
+
+    /* ── CONFIRMED ── */
+    .confirmed-wrap{padding:80px 6%;text-align:center;max-width:600px;margin:0 auto;}
+    .confirmed-emoji{font-size:80px;margin-bottom:24px;display:block;
+      animation:pop .6s ease;}
+    @keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+    .confirmed-title{font-family:'Fredoka One',cursive;font-size:46px;
+      color:var(--grn);margin-bottom:14px;}
+    .confirmed-sub{font-size:17px;color:var(--mut);line-height:1.65;margin-bottom:8px;}
+    .confirmed-id{font-size:14px;color:var(--mut);margin-bottom:36px;}
+    .confirmed-id strong{color:var(--txt);font-family:'Fredoka One',cursive;font-size:18px;}
+    .confirmed-btn{background:var(--org);color:#fff;border:none;border-radius:var(--r);
+      padding:14px 36px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;
+      transition:all .2s;box-shadow:0 4px 0 var(--org-d);}
+    .confirmed-btn:hover{background:var(--org-d);transform:translateY(-2px);}
+
+    /* ── ABOUT PAGE ── */
+    .about-page-wrap{padding:60px 6%;max-width:900px;margin:0 auto;}
+    .about-page-hero{text-align:center;margin-bottom:60px;}
+    .about-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:60px;}
+    .about-team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .team-card{background:#fff;border-radius:var(--rl);padding:24px;text-align:center;border:1.5px solid var(--bdr);}
+    .team-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;
+      justify-content:center;font-family:'Fredoka One',cursive;font-size:26px;color:#fff;margin:0 auto 14px;}
+    .team-name{font-family:'Fredoka One',cursive;font-size:18px;margin-bottom:4px;}
+    .team-role{font-size:13px;color:var(--mut);}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;padding:48px 5% 40px;}
+      .hero-visual{height:260px;order:-1;}
+      .hero-h1{font-size:38px;}
+      .why-grid,.bundle-inner,.about-inner{grid-template-columns:1fr;}
+      .how-steps{grid-template-columns:1fr;}
+      .how-connector{display:none;}
+      .books-grid{grid-template-columns:repeat(2,1fr);}
+      .testi-grid{grid-template-columns:1fr;}
+      .checkout-grid{grid-template-columns:1fr;}
+      .detail-grid{grid-template-columns:1fr;}
+      .bundle-visual{height:300px;}
+      .about-page-grid{grid-template-columns:1fr;}
+      .about-team-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:600px){
+      .books-grid{grid-template-columns:1fr;}
+      .hero-h1{font-size:30px;}
+      .nav-links{display:none;}
+      .sec-title{font-size:28px;}
+      .cart-sidebar{width:100%;}
+      .news-form{flex-direction:column;}
+      .form-row{grid-template-columns:1fr;}
+      .pay-grid{grid-template-columns:1fr 1fr;}
+      .footer-inner{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar"></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-logo" onclick="navigate('home')">
+    <span class="logo-text">
+      BloomWise
+    </span>
+    <span class="logo-tag">for kids 🌸</span>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="navigate('home');scrollToId('why-section')">Why BloomWise</span>
+    <span class="nav-link" onclick="navigate('home');setTimeout(()=>scrollToId('books-section'),100)">Books</span>
+    <span class="nav-link" onclick="navigate('home');setTimeout(()=>scrollToId('bundle-section'),100)">Bundles</span>
+    <span class="nav-link" onclick="navigate('about')">About</span>
+  </div>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()" title="Cart">
+      🛒
+      <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </button>
+    <button class="nav-cta" onclick="navigate('home');setTimeout(()=>scrollToId('books-section'),100)">Shop books</button>
+  </div>
+</nav>
+
+<!-- APP ROOT -->
+<div id="app"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════ */
+const BOOKS = [
+  {
+    id:'mindful',title:'Mindful Me',
+    sub:'Feelings & emotions for little hearts',
+    skill:'Emotional Intelligence',age:'Ages 3–10',ageGroup:'explorers',
+    price:499,color:'#F97316',color2:'#FED7AA',emoji:'🌸',
+    desc:"Help your child name, understand, and manage their emotions with gentle stories and playful exercises. Each chapter turns big feelings into something small enough to hold — and a little easier to handle.",
+    pages:48,rating:4.9,reviews:312,
+  },
+  {
+    id:'curious',title:'Curious Minds',
+    sub:'Questions that open the world',
+    skill:'Critical Thinking',age:'Ages 6–12',ageGroup:'builders',
+    price:549,color:'#3B82F6',color2:'#BFDBFE',emoji:'🔭',
+    desc:"Spark a love of asking 'why?' and 'what if?'. This book turns everyday curiosity into a superpower — teaching children to observe, question, and think independently in a world full of ready-made answers.",
+    pages:56,rating:4.8,reviews:245,
+  },
+  {
+    id:'confidence',title:'Confidence Quest',
+    sub:'Stand tall, speak up, shine bright',
+    skill:'Self-Confidence',age:'Ages 8–15',ageGroup:'builders',
+    price:599,color:'#8B5CF6',color2:'#DDD6FE',emoji:'⭐',
+    desc:"Build unshakeable self-belief through stories of kids who face real challenges and come out stronger. Includes journaling prompts, confidence challenges, and a toolkit for handling self-doubt.",
+    pages:64,rating:4.9,reviews:198,
+  },
+  {
+    id:'creative',title:'Creative Sparks',
+    sub:'Make, imagine, invent',
+    skill:'Creativity',age:'Ages 5–12',ageGroup:'builders',
+    price:499,color:'#EC4899',color2:'#FBCFE8',emoji:'🎨',
+    desc:"Unleash your child's inner creator with projects, prompts, and stories that celebrate thinking differently. No right answers — only brilliant, unexpected, wonderfully messy ideas.",
+    pages:52,rating:4.7,reviews:167,
+  },
+  {
+    id:'values',title:'Values & Virtues',
+    sub:'Kindness, honesty, respect',
+    skill:'Character Building',age:'Ages 6–12',ageGroup:'builders',
+    price:549,color:'#22C55E',color2:'#BBF7D0',emoji:'🤝',
+    desc:"Stories about kindness, honesty, fairness, and courage — virtues that make great humans, not just great students. Designed for reading together, with conversation starters after every chapter.",
+    pages:60,rating:4.8,reviews:221,
+  },
+  {
+    id:'money',title:'Money Smart Kids',
+    sub:'Earn, save, give, grow',
+    skill:'Financial Literacy',age:'Ages 10–15',ageGroup:'leaders',
+    price:649,color:'#14B8A6',color2:'#99F6E4',emoji:'💡',
+    desc:"The money book every teenager needs — but no school teaches. From pocket money to understanding savings, this book makes financial literacy fun, relatable, and genuinely useful from day one.",
+    pages:72,rating:4.9,reviews:289,
+  },
+];
+
+const TESTIMONIALS = [
+  {quote:"My 7-year-old used to have meltdowns every day. After two weeks with Mindful Me, she started saying 'I'm feeling big feelings, Mama.' I cried happy tears.",
+   name:"Priya Sharma",meta:"Mum of Anaya, 7",book:"Mindful Me",bookColor:"#F97316",initials:"PS",avatarColor:"#F97316"},
+  {quote:"We read Curious Minds every night at bedtime. Now my son asks questions at dinner that genuinely stump his teachers. Best 549 rupees I've ever spent.",
+   name:"Rahul Mehta",meta:"Dad of Arjun, 9",book:"Curious Minds",bookColor:"#3B82F6",initials:"RM",avatarColor:"#3B82F6"},
+  {quote:"Confidence Quest changed how my daughter sees herself. She auditioned for the school play — something she'd refused for three years. She got the lead role.",
+   name:"Sunita Iyer",meta:"Mum of Kavya, 13",book:"Confidence Quest",bookColor:"#8B5CF6",initials:"SI",avatarColor:"#8B5CF6"},
+];
+
+/* ═══════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════ */
+const state = {
+  view: 'home',
+  bookId: null,
+  cart: [],
+  detailQty: 1,
+  payMethod: 'upi',
+};
+
+/* ═══════════════════════════════════════════════
+   CART HELPERS
+═══════════════════════════════════════════════ */
+function cartTotal(){
+  return state.cart.reduce((s,i)=>s+i.price*i.qty,0);
+}
+function cartCount(){
+  return state.cart.reduce((s,i)=>s+i.qty,0);
+}
+function updateCartBadge(){
+  const el=document.getElementById('cartCount');
+  const n=cartCount();
+  if(el){el.textContent=n;el.style.display=n>0?'flex':'none';}
+}
+function addToCart(bookId,qty=1){
+  const book=BOOKS.find(b=>b.id===bookId);
+  if(!book)return;
+  const existing=state.cart.find(i=>i.id===bookId);
+  if(existing){existing.qty+=qty;}
+  else{state.cart.push({id:bookId,title:book.title,price:book.price,age:book.age,
+    emoji:book.emoji,color:book.color,qty});}
+  updateCartBadge();
+  renderCartSidebar();
+}
+function changeQty(bookId,delta){
+  const item=state.cart.find(i=>i.id===bookId);
+  if(!item)return;
+  item.qty=Math.max(0,item.qty+delta);
+  if(item.qty===0)state.cart=state.cart.filter(i=>i.id!==bookId);
+  updateCartBadge();
+  renderCartSidebar();
+}
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  renderCartSidebar();
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER CART SIDEBAR
+═══════════════════════════════════════════════ */
+function renderCartSidebar(){
+  const el=document.getElementById('cartSidebar');
+  const items=state.cart;
+  el.innerHTML=`
+    <div class="cart-head">
+      <span class="cart-head-title">🛒 Your Cart <span style="font-size:16px;color:var(--mut)">(${cartCount()} items)</span></span>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items">
+      ${items.length===0?`
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <p>Your cart is empty!</p>
+          <p style="font-size:13px;margin-top:8px">Add some books to get started.</p>
+        </div>
+      `:items.map(item=>`
+        <div class="cart-item">
+          <div class="cart-item-cover" style="background:${item.color}20">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-age">${item.age}</div>
+            <div class="cart-item-row">
+              <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+                <span class="qty-num">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+              </div>
+              <span class="cart-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+          <button class="cart-remove" onclick="changeQty('${item.id}',-${item.qty})">✕</button>
+        </div>
+      `).join('')}
+    </div>
+    ${items.length>0?`
+      <div class="cart-foot">
+        <div class="cart-subtotal"><span>Subtotal</span><span>₹${cartTotal().toLocaleString('en-IN')}</span></div>
+        <div class="cart-subtotal"><span>Delivery</span><span style="color:var(--grn);font-weight:800">FREE</span></div>
+        <div class="cart-total">
+          <span>Total</span>
+          <span class="cart-total-val">₹${cartTotal().toLocaleString('en-IN')}</span>
+        </div>
+        <button class="cart-go-btn" onclick="closeCart();navigate('checkout')">Proceed to checkout →</button>
+      </div>
+    `:''}
+  `;
+}
+
+/* ═══════════════════════════════════════════════
+   SHARED HTML HELPERS
+═══════════════════════════════════════════════ */
+function starsHTML(rating){
+  return '★'.repeat(Math.floor(rating))+(rating%1>=0.5?'½':'');
+}
+function bookCardHTML(b){
+  return `
+    <div class="bcard" onclick="navigate('book','${b.id}')">
+      <div class="bcard-cover" style="background:${b.color2}">
+        <div class="bcard-book3d" style="background:${b.color}">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:${b.color};filter:brightness(.8);"></div>
+          <div class="bcard-book-emoji">${b.emoji}</div>
+          <div class="bcard-book-name">${b.title}</div>
+        </div>
+        <div class="skill-badge" style="color:${b.color}">${b.skill}</div>
+      </div>
+      <div class="bcard-body">
+        <div class="age-tag" style="background:${b.color}18;color:${b.color}">${b.age}</div>
+        <div class="bcard-title">${b.title}</div>
+        <div class="bcard-sub">${b.sub}</div>
+        <div class="bcard-rating"><span class="stars">${starsHTML(b.rating)}</span>${b.rating} (${b.reviews} reviews)</div>
+        <div class="bcard-foot">
+          <span class="bcard-price">₹${b.price}</span>
+          <button class="bcard-add" onclick="event.stopPropagation();addToCart('${b.id}');openCart()">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function scrollToId(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ═══════════════════════════════════════════════
+   FILTER HOME BOOKS (DOM-only, no re-render)
+═══════════════════════════════════════════════ */
+function filterHome(group){
+  document.querySelectorAll('.age-chip').forEach(c=>{
+    c.classList.toggle('sel',c.dataset.group===group);
+  });
+  const grid=document.getElementById('home-books-grid');
+  if(!grid)return;
+  const filtered=group==='all'?BOOKS:BOOKS.filter(b=>b.ageGroup===group);
+  grid.innerHTML=filtered.map(bookCardHTML).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER HOME
+═══════════════════════════════════════════════ */
+function renderHome(){
+  const tickerItems=['500+ families trust BloomWise','6 skill-building books','Ages 3 to 15','Made in India with love','Free delivery on all orders','Backed by child development research','Read together, grow together'];
+  const tickerHTML=tickerItems.map(t=>`<span class="ticker-item"><span class="ticker-dot"></span>${t}</span>`).join('');
+
+  const fbooks=[BOOKS[0],BOOKS[3],BOOKS[4],BOOKS[2],BOOKS[1]];
+  const fbPositions=[
+    {style:'width:84px;height:120px;top:30px;left:30px;transform:rotate(-10deg);animation:fl1 4s ease-in-out infinite;'},
+    {style:'width:78px;height:110px;top:20px;right:40px;transform:rotate(7deg);animation:fl2 5s ease-in-out infinite;'},
+    {style:'width:90px;height:128px;bottom:40px;left:10px;transform:rotate(4deg);animation:fl3 4.5s ease-in-out infinite;'},
+    {style:'width:76px;height:108px;bottom:28px;right:28px;transform:rotate(-5deg);animation:fl1 3.5s ease-in-out infinite reverse;'},
+    {style:'width:96px;height:136px;top:50%;left:50%;transform:translate(-50%,-50%) rotate(2deg);animation:fl2 4s ease-in-out infinite reverse;z-index:2;'},
+  ];
+
+  return `
+    <!-- HERO -->
+    <div class="hero-wrap">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-tag">📚 Skill books for curious, confident kids</div>
+          <h1 class="hero-h1">Raising kids who are<br><em>ready for life</em></h1>
+          <p class="hero-sub">BloomWise books teach what most schools never do — emotional intelligence, creativity, confidence, values, and financial smarts. Written for ages 3 to 15, designed to be read together.</p>
+          <div class="hero-pills">
+            <span class="hero-pill"><span>👨‍👩‍👧</span> 500+ families</span>
+            <span class="hero-pill"><span>📖</span> 6 skill books</span>
+            <span class="hero-pill"><span>⭐</span> Ages 3–15</span>
+            <span class="hero-pill"><span>🚚</span> Free delivery</span>
+          </div>
+          <div class="hero-cta">
+            <button class="hero-btn" onclick="scrollToId('books-section')">Meet the books ↓</button>
+            <button class="hero-btn-ghost" onclick="scrollToId('why-section')">Why BloomWise?</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-book-stack">
+            <div class="hbook" style="width:100px;height:142px;background:#F97316;top:60px;left:30px;transform:rotate(-9deg);animation:fl1 4s ease-in-out infinite;">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:#EA580C;"></div>
+              <div class="hbook-emoji">🌸</div>
+              <div class="hbook-title">Mindful Me</div>
+            </div>
+            <div class="hbook" style="width:94px;height:134px;background:#3B82F6;top:30px;right:30px;transform:rotate(7deg);animation:fl2 5s ease-in-out infinite;">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:#2563EB;"></div>
+              <div class="hbook-emoji">🔭</div>
+              <div class="hbook-title">Curious Minds</div>
+            </div>
+            <div class="hbook" style="width:88px;height:128px;background:#22C55E;bottom:60px;left:20px;transform:rotate(5deg);animation:fl3 4.5s ease-in-out infinite;">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:#16A34A;"></div>
+              <div class="hbook-emoji">🤝</div>
+              <div class="hbook-title">Values & Virtues</div>
+            </div>
+            <div class="hbook" style="width:108px;height:152px;background:#8B5CF6;top:50%;left:50%;transform:translate(-42%,-50%) rotate(2deg);animation:fl2 4s ease-in-out infinite reverse;z-index:2;">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:#7C3AED;"></div>
+              <div class="hbook-emoji">⭐</div>
+              <div class="hbook-title">Confidence Quest</div>
+            </div>
+            <div class="hbook" style="width:90px;height:130px;background:#14B8A6;bottom:50px;right:20px;transform:rotate(-5deg);animation:fl1 3.5s ease-in-out infinite reverse;">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:#0D9488;"></div>
+              <div class="hbook-emoji">💡</div>
+              <div class="hbook-title">Money Smart</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker-track">${tickerHTML}${tickerHTML}</div>
+    </div>
+
+    <!-- WHY LIFECRAFT -->
+    <div class="why-wrap" id="why-section">
+      <div class="why-inner">
+        <div class="sec-eyebrow">Why BloomWise?</div>
+        <h2 class="sec-title">Most books teach ABCs.<br>BloomWise teaches life.</h2>
+        <p class="sec-sub">The skills that determine whether a child thrives — resilience, empathy, creativity, financial wisdom — are rarely taught in classrooms. BloomWise was built to fill that gap.</p>
+        <div class="why-grid">
+          <div class="why-col why-col-old">
+            <div class="why-col-head">📚 Regular children's books</div>
+            <div class="why-item">
+              <div class="why-ico why-ico-old">📖</div>
+              <div class="why-item-body">
+                <strong>Teach facts & vocabulary</strong>
+                <span>ABCs, numbers, nursery rhymes — useful, but not enough for life.</span>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-ico why-ico-old">🧸</div>
+              <div class="why-item-body">
+                <strong>Entertainment-focused</strong>
+                <span>Stories that delight in the moment but leave no lasting skill behind.</span>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-ico why-ico-old">📝</div>
+              <div class="why-item-body">
+                <strong>One-way consumption</strong>
+                <span>Kids read or are read to — no prompts, no reflection, no practice.</span>
+              </div>
+            </div>
+          </div>
+          <div class="why-col why-col-new">
+            <div class="why-col-head" style="color:var(--org-d)">🌟 BloomWise books</div>
+            <div class="why-item">
+              <div class="why-ico why-ico-new">💡</div>
+              <div class="why-item-body">
+                <strong>Build real-life skills</strong>
+                <span>Emotional intelligence, financial literacy, creativity, confidence — skills that compound over a lifetime.</span>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-ico why-ico-new">🧠</div>
+              <div class="why-item-body">
+                <strong>Research-backed methods</strong>
+                <span>Written with child development experts. Every concept is age-appropriate and grounded in evidence.</span>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-ico why-ico-new">🤝</div>
+              <div class="why-item-body">
+                <strong>Interactive & conversation-first</strong>
+                <span>Every chapter has prompts and activities — designed to be read together, not alone.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-wrap">
+      <div class="how-inner">
+        <div class="sec-eyebrow">How it works</div>
+        <h2 class="sec-title">Simple for parents.<br>Powerful for kids.</h2>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-num" style="background:var(--org)">1</div>
+            <div class="how-icon">🔍</div>
+            <h3>Choose by age</h3>
+            <p>Each book is matched to your child's developmental stage. Filter by age group and pick the skill that matters most right now.</p>
+            <span class="how-connector">→</span>
+          </div>
+          <div class="how-step">
+            <div class="how-num" style="background:var(--blu)">2</div>
+            <div class="how-icon">🛋️</div>
+            <h3>Read together</h3>
+            <p>Just 15 minutes a day. BloomWise books are designed for parents and kids to explore together — with questions, activities, and discussions built in.</p>
+            <span class="how-connector">→</span>
+          </div>
+          <div class="how-step">
+            <div class="how-num" style="background:var(--grn)">3</div>
+            <div class="how-icon">🌱</div>
+            <h3>Watch skills bloom</h3>
+            <p>Within weeks, parents notice real changes — more emotional awareness, more curiosity, more confidence. Skills that last far beyond the last page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKS SECTION -->
+    <div class="books-wrap" id="books-section">
+      <div class="books-inner">
+        <div class="books-top">
+          <div>
+            <div class="sec-eyebrow">The BloomWise Collection</div>
+            <h2 class="sec-title" style="margin-bottom:0">6 books. 6 life skills.</h2>
+          </div>
+          <div class="filter-row">
+            <button class="age-chip sel" data-group="all" onclick="filterHome('all')">All books</button>
+            <button class="age-chip" data-group="explorers" onclick="filterHome('explorers')">🌱 Ages 3–6</button>
+            <button class="age-chip" data-group="builders" onclick="filterHome('builders')">⚡ Ages 6–12</button>
+            <button class="age-chip" data-group="leaders" onclick="filterHome('leaders')">🚀 Ages 12–15</button>
+          </div>
+        </div>
+        <div class="books-grid" id="home-books-grid">
+          ${BOOKS.map(bookCardHTML).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- BUNDLE SECTION -->
+    <div class="bundle-wrap" id="bundle-section">
+      <div class="bundle-inner">
+        <div class="bundle-visual">
+          ${fbooks.map((b,i)=>`
+            <div class="fb" style="background:${b.color};${fbPositions[i].style}">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:16px;border-radius:4px 0 0 4px;background:${b.color};filter:brightness(.75);"></div>
+              <div class="fb-emoji">${b.emoji}</div>
+              <div class="fb-title">${b.title}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="bundle-right">
+          <div class="sec-eyebrow">Bundle deals</div>
+          <h2 class="sec-title" style="color:#fff">Better together.<br>Save with a bundle.</h2>
+          <p class="sec-sub">Give your child the full BloomWise journey — at a price that makes sense for your family.</p>
+          <div class="bundle-cards">
+            <div class="bundle-card">
+              <div class="b-badge" style="background:var(--org);color:#fff">Popular</div>
+              <div class="bundle-card-title">Starter Set</div>
+              <div class="bundle-card-desc">Pick any 3 books — great for a single age range.</div>
+              <div class="bundle-price-row">
+                <span class="bundle-price">₹1,299</span>
+                <span class="bundle-was">₹1,599</span>
+                <span class="bundle-save">Save ₹300</span>
+              </div>
+              <button class="bundle-add" onclick="alert('Choose any 3 books and enter code STARTER at checkout!')">Get Starter Set →</button>
+            </div>
+            <div class="bundle-card featured">
+              <div class="b-badge" style="background:var(--grn);color:#fff">Best value</div>
+              <div class="bundle-card-title">Complete Series</div>
+              <div class="bundle-card-desc">All 6 books — the full BloomWise journey for ages 3–15.</div>
+              <div class="bundle-price-row">
+                <span class="bundle-price">₹2,499</span>
+                <span class="bundle-was">₹3,344</span>
+                <span class="bundle-save">Save ₹845</span>
+              </div>
+              <button class="bundle-add" onclick="BOOKS.forEach(b=>addToCart(b.id));openCart()">Add all 6 books →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="testi-wrap">
+      <div class="testi-inner">
+        <div class="sec-eyebrow">Parent stories</div>
+        <h2 class="sec-title">Real families. Real change.</h2>
+        <p class="sec-sub">We didn't write these — their parents did. These are the messages that remind us why BloomWise exists.</p>
+        <div class="testi-grid">
+          ${TESTIMONIALS.map(t=>`
+            <div class="tcard">
+              <div class="tcard-stars">★★★★★</div>
+              <p class="tcard-quote">${t.quote}</p>
+              <div class="tcard-author">
+                <div class="tcard-avatar" style="background:${t.avatarColor}">${t.initials}</div>
+                <div>
+                  <div class="tcard-name">${t.name}</div>
+                  <div class="tcard-meta">${t.meta}</div>
+                  <span class="tcard-book" style="background:${t.bookColor}18;color:${t.bookColor}">${t.book}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT (homepage snippet) -->
+    <div class="about-wrap">
+      <div class="about-inner">
+        <div class="about-left">
+          <div class="sec-eyebrow">Our mission</div>
+          <h2 class="sec-title">Built by parents,<br>for parents</h2>
+          <div class="about-values">
+            <div class="about-val">
+              <div class="about-val-icon">🧠</div>
+              <h4>Evidence-based</h4>
+              <p>Every book is reviewed by child development experts before it reaches you.</p>
+            </div>
+            <div class="about-val">
+              <div class="about-val-icon">❤️</div>
+              <h4>Made with love</h4>
+              <p>Written by parents who wanted better for their own children first.</p>
+            </div>
+            <div class="about-val">
+              <div class="about-val-icon">🇮🇳</div>
+              <h4>Rooted in India</h4>
+              <p>Stories and examples your child will recognise — not translated from elsewhere.</p>
+            </div>
+            <div class="about-val">
+              <div class="about-val-icon">🌱</div>
+              <h4>Growing with you</h4>
+              <p>New books in development every year as your child grows through life stages.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-right">
+          <p class="about-big">We believe every child deserves to grow up with the tools to <em>truly thrive</em> — not just succeed on paper.</p>
+          <p class="about-txt">BloomWise started when our founder, a mother of two, realised that despite sending her children to great schools, they were never taught how to handle a difficult emotion, disagree respectfully, or think about money. She set out to change that — one book at a time.</p>
+          <p class="about-txt">Today BloomWise is read in 500+ homes across India. Every rupee you spend goes back into creating the next book our children need.</p>
+          <div class="about-founder">
+            <div class="founder-avatar">S</div>
+            <div>
+              <div class="founder-name">Sukriti</div>
+              <div class="founder-role">Founder, BloomWise</div>
+              <div class="founder-note">"I started BloomWise because I couldn't find books that taught my daughter what she truly needed to know. Now thousands of families have found them too — and that means everything."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="news-wrap">
+      <div class="news-inner">
+        <div class="sec-eyebrow">Stay in the loop</div>
+        <h2 class="sec-title">Join 500+ BloomWise families</h2>
+        <p class="sec-sub">Get parenting tips, new book announcements, and exclusive offers — straight to your inbox, no more than twice a month.</p>
+        <div class="news-form">
+          <input class="news-input" type="email" placeholder="Your email address">
+          <button class="news-btn" onclick="alert('Thanks for signing up! Welcome to the BloomWise family.')">Subscribe</button>
+        </div>
+        <button class="news-skip" onclick="scrollToId('books-section')">I'm ready — take me to the books →</button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo-text">
+            BloomWise
+          </div>
+          <div class="footer-note" style="margin-top:6px">Made with ❤️ for every curious child in India</div>
+        </div>
+        <div class="footer-links">
+          <span class="footer-link" onclick="navigate('home')">Home</span>
+          <span class="footer-link" onclick="navigate('shop')">All books</span>
+          <span class="footer-link" onclick="navigate('about')">About</span>
+          <span class="footer-link" onclick="scrollToId('bundle-section')">Bundles</span>
+        </div>
+        <div class="footer-note">© 2026 BloomWise · All rights reserved</div>
+      </div>
+    </footer>
+  `;
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER SHOP
+═══════════════════════════════════════════════ */
+function renderShop(){
+  return `
+    <div class="shop-wrap">
+      <div class="shop-hero">
+        <div>
+          <h1>All BloomWise Books</h1>
+          <p>Six books. Six skills. One for every stage of childhood.</p>
+        </div>
+        <div class="filter-row">
+          <button class="age-chip sel" data-group="all" onclick="filterShop('all')">All</button>
+          <button class="age-chip" data-group="explorers" onclick="filterShop('explorers')">🌱 Ages 3–6</button>
+          <button class="age-chip" data-group="builders" onclick="filterShop('builders')">⚡ Ages 6–12</button>
+          <button class="age-chip" data-group="leaders" onclick="filterShop('leaders')">🚀 Ages 12–15</button>
+        </div>
+      </div>
+      <div class="books-grid" id="shop-books-grid">
+        ${BOOKS.map(bookCardHTML).join('')}
+      </div>
+    </div>
+    ${renderFooterSnippet()}
+  `;
+}
+function filterShop(group){
+  document.querySelectorAll('.age-chip').forEach(c=>c.classList.toggle('sel',c.dataset.group===group));
+  const grid=document.getElementById('shop-books-grid');
+  if(!grid)return;
+  const filtered=group==='all'?BOOKS:BOOKS.filter(b=>b.ageGroup===group);
+  grid.innerHTML=filtered.map(bookCardHTML).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER BOOK DETAIL
+═══════════════════════════════════════════════ */
+function renderBook(id){
+  const b=BOOKS.find(b=>b.id===id);
+  if(!b)return renderHome();
+  state.detailQty=1;
+  return `
+    <div class="detail-wrap">
+      <button class="back-btn" onclick="history.back()">← Back</button>
+      <div class="detail-grid">
+        <div class="detail-book-wrap">
+          <div class="detail-book" style="background:${b.color}">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:4px 0 0 4px;background:${b.color};filter:brightness(.8);"></div>
+            <div class="detail-book-emoji">${b.emoji}</div>
+            <div class="detail-book-title">${b.title}</div>
+          </div>
+          <div class="detail-meta-pills">
+            <div class="detail-meta-pill"><small>Age range</small>${b.age}</div>
+            <div class="detail-meta-pill"><small>Pages</small>${b.pages} pages</div>
+            <div class="detail-meta-pill"><small>Rating</small>${b.rating} ★</div>
+            <div class="detail-meta-pill"><small>Reviews</small>${b.reviews}</div>
+          </div>
+        </div>
+        <div class="detail-info">
+          <div class="detail-skill" style="background:${b.color}18;color:${b.color}">${b.skill}</div>
+          <h1 class="detail-title">${b.title}</h1>
+          <p class="detail-subtitle">${b.sub}</p>
+          <div class="detail-rating">
+            <span class="stars" style="color:#FBBF24;font-size:20px">${starsHTML(b.rating)}</span>
+            <span class="detail-rating-num">${b.rating}</span>
+            <span style="font-size:14px;color:var(--mut)">(${b.reviews} parent reviews)</span>
+          </div>
+          <p class="detail-desc">${b.desc}</p>
+          <hr class="detail-divider">
+          <div class="detail-price">₹${b.price}</div>
+          <p class="detail-price-note">Inclusive of all taxes · Free delivery across India</p>
+          <div class="detail-qty-row">
+            <span class="detail-qty-label">Qty:</span>
+            <button class="detail-qty-btn" onclick="changeDetailQty(-1)">−</button>
+            <span class="detail-qty-num" id="detailQtyNum">${state.detailQty}</span>
+            <button class="detail-qty-btn" onclick="changeDetailQty(1)">+</button>
+          </div>
+          <div class="detail-action-row">
+            <button class="detail-add-btn" onclick="addToCart('${b.id}',state.detailQty);openCart()">Add to cart →</button>
+            <button class="detail-wishlist" title="Save for later">♡</button>
+          </div>
+          <div class="detail-guarantee">
+            ✅ 30-day happiness guarantee — if your child doesn't love it, we'll refund it.
+          </div>
+        </div>
+      </div>
+    </div>
+    ${renderFooterSnippet()}
+  `;
+}
+function changeDetailQty(delta){
+  state.detailQty=Math.max(1,state.detailQty+delta);
+  const el=document.getElementById('detailQtyNum');
+  if(el)el.textContent=state.detailQty;
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER ABOUT PAGE
+═══════════════════════════════════════════════ */
+function renderAbout(){
+  const team=[
+    {name:'Sukriti',role:'Founder & Author',initials:'S',color:'#22C55E'},
+    {name:'Kiran Mehta',role:'Child Dev. Advisor',initials:'KM',color:'#3B82F6'},
+    {name:'Divya Nair',role:'Illustrator',initials:'DN',color:'#EC4899'},
+  ];
+  return `
+    <div class="about-page-wrap">
+      <div class="about-page-hero">
+        <div class="sec-eyebrow">Our story</div>
+        <h1 class="sec-title" style="font-size:46px">We build books that build kids</h1>
+        <p class="sec-sub" style="max-width:600px;margin:0 auto">BloomWise exists because great kids don't just need knowledge — they need wisdom, resilience, and the skills to navigate real life.</p>
+      </div>
+      <div class="about-page-grid">
+        <div>
+          <h2 class="sec-title" style="font-size:28px;margin-bottom:16px">Why we started</h2>
+          <p style="font-size:15px;color:var(--mut);line-height:1.75;margin-bottom:16px">BloomWise was born from a simple, frustrating observation: the skills that matter most in life — how to handle emotions, how to think critically, how to be kind under pressure, how to manage money — are almost never taught in schools or found in the books lining children's shelves.</p>
+          <p style="font-size:15px;color:var(--mut);line-height:1.75;margin-bottom:16px">Our founder, Sukriti, a former teacher and mother of two, set out to change that. She partnered with child development experts, illustrators who understood play, and parents who'd been searching for exactly this — and BloomWise was born.</p>
+          <p style="font-size:15px;color:var(--mut);line-height:1.75">Today we're a small team with a big mission: ensure that every child in India grows up with the inner resources to truly flourish — not just to pass exams.</p>
+        </div>
+        <div>
+          <div style="background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border-radius:var(--rl);padding:32px;">
+            <h3 style="font-family:'Fredoka One',cursive;font-size:24px;margin-bottom:20px">Our values</h3>
+            ${[
+              ['🧠','Evidence-based','Every book is co-developed with child development researchers.'],
+              ['🌱','Age-appropriate','Right concepts at the right stage — not too early, not too late.'],
+              ['🤝','Together, always','Designed for parent-child co-reading and conversation.'],
+              ['🇮🇳','Proudly Indian','Stories rooted in the world our children actually live in.'],
+            ].map(([icon,title,desc])=>`
+              <div style="display:flex;gap:12px;margin-bottom:16px;">
+                <span style="font-size:24px;flex-shrink:0">${icon}</span>
+                <div><strong style="display:block;font-size:14px;margin-bottom:2px">${title}</strong><span style="font-size:13px;color:var(--mut)">${desc}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="sec-eyebrow">The team</div>
+      <h2 class="sec-title" style="margin-bottom:28px">The people behind the pages</h2>
+      <div class="about-team-grid">
+        ${team.map(t=>`
+          <div class="team-card">
+            <div class="team-avatar" style="background:${t.color}">${t.initials}</div>
+            <div class="team-name">${t.name}</div>
+            <div class="team-role">${t.role}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="text-align:center;margin-top:48px;">
+        <p style="font-size:16px;color:var(--mut);margin-bottom:20px">Ready to start your child's BloomWise journey?</p>
+        <button class="hero-btn" onclick="navigate('shop')">Browse all books →</button>
+      </div>
+    </div>
+    ${renderFooterSnippet()}
+  `;
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER CHECKOUT
+═══════════════════════════════════════════════ */
+function renderCheckout(){
+  if(state.cart.length===0){navigate('home');return renderHome();}
+  const subtotal=cartTotal();
+  const delivery=0;
+  const total=subtotal+delivery;
+  return `
+    <div class="checkout-wrap">
+      <button class="back-btn" onclick="closeCart();navigate('home')">← Continue shopping</button>
+      <div class="checkout-title">Checkout</div>
+      <div class="checkout-grid">
+        <div>
+          <div class="checkout-section">
+            <div class="checkout-section-title">👤 Contact details</div>
+            <div class="form-row">
+              <div class="form-field"><label>First name</label><input type="text" placeholder="Priya"></div>
+              <div class="form-field"><label>Last name</label><input type="text" placeholder="Sharma"></div>
+            </div>
+            <div class="form-field"><label>Email address</label><input type="email" placeholder="priya@email.com"></div>
+            <div class="form-field"><label>Phone number</label><input type="tel" placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="checkout-section">
+            <div class="checkout-section-title">🚚 Delivery address</div>
+            <div class="form-field"><label>Street address</label><input type="text" placeholder="123 Bandra West, Near Linking Road"></div>
+            <div class="form-row">
+              <div class="form-field"><label>City</label><input type="text" placeholder="Mumbai"></div>
+              <div class="form-field"><label>PIN code</label><input type="text" placeholder="400050"></div>
+            </div>
+            <div class="form-field">
+              <label>State</label>
+              <select>
+                <option>Maharashtra</option><option>Delhi</option><option>Karnataka</option>
+                <option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option>
+                <option>Rajasthan</option><option>West Bengal</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="checkout-section">
+            <div class="checkout-section-title">💳 Payment method</div>
+            <div class="pay-grid">
+              <div class="pay-opt sel" onclick="selectPay('upi',this)">
+                <div class="pay-opt-icon">📱</div>
+                <div class="pay-opt-label">UPI</div>
+              </div>
+              <div class="pay-opt" onclick="selectPay('card',this)">
+                <div class="pay-opt-icon">💳</div>
+                <div class="pay-opt-label">Card</div>
+              </div>
+              <div class="pay-opt" onclick="selectPay('cod',this)">
+                <div class="pay-opt-icon">💵</div>
+                <div class="pay-opt-label">Cash on delivery</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="order-sum">
+            <div class="order-sum-title">Order summary</div>
+            ${state.cart.map(item=>`
+              <div class="order-item">
+                <div class="order-item-cover" style="background:${item.color}20">${item.emoji}</div>
+                <div style="flex:1">
+                  <div class="order-item-name">${item.title}</div>
+                  <div class="order-item-qty">Qty: ${item.qty}</div>
+                </div>
+                <div class="order-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+              </div>
+            `).join('')}
+            <hr class="sum-divider">
+            <div class="sum-row"><span>Subtotal</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+            <div class="sum-row"><span>Delivery</span><span style="color:var(--grn);font-weight:800">FREE</span></div>
+            <div class="sum-row total">
+              <span>Total</span>
+              <span class="sum-total-val">₹${total.toLocaleString('en-IN')}</span>
+            </div>
+            <button class="place-btn" onclick="placeOrder()">Place order →</button>
+            <div class="safe-note">🔒 Secure checkout · Encrypted · Safe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function selectPay(method,el){
+  state.payMethod=method;
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function placeOrder(){
+  state.orderId='LC'+Math.floor(100000+Math.random()*900000);
+  state.cart=[];
+  updateCartBadge();
+  navigate('confirmed');
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER CONFIRMED
+═══════════════════════════════════════════════ */
+function renderConfirmed(){
+  return `
+    <div class="confirmed-wrap">
+      <span class="confirmed-emoji">🎉</span>
+      <h1 class="confirmed-title">Order placed!</h1>
+      <p class="confirmed-sub">Your BloomWise books are on their way. Expect them in 3–5 business days.</p>
+      <p class="confirmed-id">Order ID: <strong>${state.orderId}</strong></p>
+      <button class="confirmed-btn" onclick="navigate('home')">Back to BloomWise →</button>
+    </div>
+    ${renderFooterSnippet()}
+  `;
+}
+
+/* ═══════════════════════════════════════════════
+   FOOTER SNIPPET (for non-home pages)
+═══════════════════════════════════════════════ */
+function renderFooterSnippet(){
+  return `
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-logo-text">
+          BloomWise
+        </div>
+        <div class="footer-links">
+          <span class="footer-link" onclick="navigate('home')">Home</span>
+          <span class="footer-link" onclick="navigate('shop')">All books</span>
+          <span class="footer-link" onclick="navigate('about')">About</span>
+        </div>
+        <div class="footer-note">© 2026 BloomWise</div>
+      </div>
+    </footer>
+  `;
+}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATE + RENDER
+═══════════════════════════════════════════════ */
+function navigate(view,param){
+  state.view=view;
+  if(param)state.bookId=param;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+  const app=document.getElementById('app');
+  switch(state.view){
+    case 'home':     app.innerHTML=renderHome();     break;
+    case 'shop':     app.innerHTML=renderShop();     break;
+    case 'book':     app.innerHTML=renderBook(state.bookId); break;
+    case 'about':    app.innerHTML=renderAbout();    break;
+    case 'checkout': app.innerHTML=renderCheckout(); break;
+    case 'confirmed':app.innerHTML=renderConfirmed();break;
+    default:         app.innerHTML=renderHome();
+  }
+  renderCartSidebar();
+  updateCartBadge();
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+render();
+</script>
+</body>
+</html>
